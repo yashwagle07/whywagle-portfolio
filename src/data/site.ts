@@ -3,6 +3,7 @@
 export const site = {
   name: 'Yash Wagle',
   location: 'Lisbon',
+  role: 'Product and Business Generalist',
   timezone: 'Europe/Lisbon',
   email: 'yashswagle@gmail.com',
   updated: 'December 2026',
@@ -22,11 +23,19 @@ export const experimenting = [
 ];
 
 // What I'm reading. Newest first.
-export const reading = [
+export const reading: { title: string; by: string; href?: string }[] = [
   { title: 'Aligning Strategy and Sales', by: 'Frank V. Cespedes' },
   { title: 'The Politics of Design', by: 'Ruben Pater' },
   { title: 'The Count of Monte Cristo', by: 'Alexandre Dumas' },
+  {
+    title: 'A practical guide to production-grade agentic AI workflows',
+    by: 'Bandara et al., arXiv',
+    href: 'https://arxiv.org/abs/2512.08769',
+  },
 ];
+
+// Drop your CV at public/Yash_Wagle_CV.pdf and the link appears automatically.
+export const cvFile = 'Yash_Wagle_CV.pdf';
 
 // ── Ideas ─────────────────────────────────────────────────
 // A running list. Add new ones at the top with the month.

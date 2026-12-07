@@ -1,0 +1,81 @@
+---
+// A homage to the Penguin Great Ideas cover of Meditations.
+// Each line is spread edge to edge, letter by letter, like the original.
+// Markup in the strings: [x] = small raised letter, ^ = red triangle, I = tall I.
+type Seg = [string, 'ink' | 'red'];
+const lines: Seg[][] = [
+  [['MAR[C]US AU', 'ink']],
+  [['RELIUS', 'ink'], ['^', 'red'], ['MED', 'ink']],
+  [['ITATIONS', 'ink'], ['^', 'red'], ['A', 'red']],
+  [['LITTLE FLES', 'red']],
+  [['H, A LITTLE', 'red']],
+  [['BREATH, AN', 'red']],
+  [['D A R[E]ASON', 'red']],
+  [['TO RULE AL', 'red']],
+  [['L—THAT IS M', 'red']],
+  [['YSEL[F]', 'red'], ['^', 'red'], ['WHY', 'ink']],
+  [['WAGLE.FYI', 'ink']],
+];
+
+type Glyph = { ch: string; tone: string; kind: string };
+const parse = (line: Seg[]): Glyph[] => {
+  const out: Glyph[] = [];
+  for (const [text, tone] of line) {
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (ch === '[') { out.push({ ch: text[i + 1], tone, kind: 'sm' }); i += 2; continue; }
+      if (ch === '^') { out.push({ ch: '▾', tone, kind: 'tri' }); continue; }
+      if (ch === ' ') { out.push({ ch: '', tone, kind: 'sp' }); continue; }
+      out.push({ ch, tone, kind: ch === 'I' ? 'tall' : '' });
+    }
+  }
+  return out;
+};
+const parsed = lines.map(parse);
+const quote = 'Marcus Aurelius, Meditations: “A little flesh, a little breath, and a Reason to rule all—that is myself.”';
+---
+<figure class="cover" aria-label={quote}>
+  <div class="page" aria-hidden="true">
+    {parsed.map((g) => (
+      <div class="line">
+        {g.map((c) => <span class:list={[c.tone, c.kind]}>{c.ch}</span>)}
+      </div>
+    ))}
+  </div>
+  <figcaption class="sr-only">{quote}</figcaption>
+</figure>
+
+<style>
+  .cover { margin: 0; width: min(100%, 23rem); container-type: inline-size; }
+  .page {
+    position: relative;
+    padding: 7cqi 6cqi 8cqi;
+    background-color: #ebe4d4;
+    background-image:
+      radial-gradient(ellipse at 18% 12%, rgb(120 90 40 / .06), transparent 55%),
+      radial-gradient(ellipse at 85% 80%, rgb(120 90 40 / .08), transparent 50%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    border-radius: 2px 4px 4px 2px;
+    box-shadow:
+      inset 3px 0 0 rgb(0 0 0 / .05),
+      0 1px 1px rgb(0 0 0 / .08),
+      0 12px 24px -10px rgb(40 25 10 / .28),
+      0 30px 60px -30px rgb(40 25 10 / .35);
+    transform: rotate(-1.4deg);
+    transition: transform .6s cubic-bezier(.2,.7,.2,1), box-shadow .6s;
+  }
+  .cover:hover .page { transform: rotate(0deg) translateY(-3px); }
+  .line {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font: 400 11.6cqi/1.0 'Marcellus', 'Cinzel', Georgia, serif;
+    -webkit-text-stroke: .012em currentColor;
+  }
+  .line span { display: inline-block; text-shadow: 0 1px 0 rgb(255 255 255 / .55), 0 -0.5px 0 rgb(0 0 0 / .18); }
+  .ink { color: #1d1b18; }
+  .red { color: #8c2f1f; }
+  .sp { width: .12em; }
+  .sm { font-size: .56em; align-self: flex-start; margin-top: .14em; }
+  .tall { transform: scaleY(1.28); transform-origin: 50% 90%; }
+  .tri { font-size: .42em; align-self: center; margin-top: .25em; }
+  @media (prefers-reduced-motion: reduce) { .page { transition: none; } }
+</style>
