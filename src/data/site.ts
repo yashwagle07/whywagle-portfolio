@@ -1,4 +1,14 @@
-// Everything on the homepage lives here. Edit, save, push: it goes live.
+// ═══════════════════════════════════════════════════════════════
+//  ALL THE TEXT ON THE HOMEPAGE LIVES IN THIS FILE.
+//  Change the words between the quotes, save, and it goes live.
+//
+//  Rules of thumb:
+//   • Text sits between quotes:  'like this'
+//   • To use an apostrophe inside, wrap the text in double quotes
+//     instead:  "I'm Yash"   (or write it as  'I\'m Yash')
+//   • Every item in a list ends with a comma.
+//   • *word* in intro/about text becomes italic red.
+// ═══════════════════════════════════════════════════════════════
 
 export const site = {
   name: 'Yash Wagle',
@@ -14,6 +24,24 @@ export const site = {
     { label: 'Medium', href: 'https://medium.com/@yashswagle', ext: true },
   ],
 };
+
+// ── Intro (under the book cover) ──────────────────────────
+export const intro = "I'm Yash, a jack of all trades. Think of me as an Indian army knife: the Swiss Army knife, with a bit of *jugaad* built in.";
+
+export const definition = {
+  word: 'jugaad',
+  pronounced: '/joo-gaad/',
+  language: 'Hindi',
+  meaning: "The Indian knack for getting things done by whatever means are at hand: a clever, resourceful fix where the usual way doesn't exist.",
+};
+
+// ── About (bottom of the page). One line per paragraph. ───
+export const about = [
+  'Born and raised in Mumbai. A bona fide Indian at heart, forever with global aspirations. Deeply curious about the world and how it works.',
+  'Mostly I find out by trying things. Experimenting drives me at work and well beyond it: in the kitchen, on the road, in how I spend my days. Try something, pay attention to what happens, keep what works.',
+  'An avid sportsperson.',
+];
+export const languages = 'I speak Hindi and English. My Portuguese and French are a work in progress.';
 
 // ── Currently ─────────────────────────────────────────────
 // What I'm trying out. Keep it to 2–3 lines.

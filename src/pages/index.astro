@@ -2,8 +2,11 @@
 import fs from 'node:fs';
 import Base from '../layouts/Base.astro';
 import Cover from '../components/Cover.astro';
-import { site, experimenting, reading, ideas, writing, research, work, cvFile } from '../data/site';
-const hasCv = fs.existsSync(new URL(`../../public/${cvFile}`, import.meta.url));
+import { site, intro, definition, about, languages, experimenting, reading, ideas, writing, research, work, cvFile } from '../data/site';
+// *word* → <em>word</em>; everything else is escaped.
+const esc = (x: string) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const rich = (x: string) => esc(x).replace(/\*([^*]+)\*/g, '<em>$1</em>');
+const hasCv = fs.existsSync(`${process.cwd()}/public/${cvFile}`);
 const links = hasCv ? [...site.links, { label: 'CV', href: `/${cvFile}`, ext: true }] : site.links;
 ---
 <Base>
@@ -23,14 +26,10 @@ const links = hasCv ? [...site.links, { label: 'CV', href: `/${cvFile}`, ext: tr
     <div class="cover-wrap rise d3"><Cover /></div>
 
     <section class="intro rise d4">
-      <p>
-        I'm Yash, a jack of all trades. Think of me as an Indian army knife: the Swiss Army knife,
-        with a bit of <em>jugaad</em> built in.
-      </p>
+      <p set:html={rich(intro)} />
       <p class="def">
-        <span class="word">jugaad</span> <span class="pron">/joo-gaad/</span> <span class="pos">Hindi</span><br />
-        The Indian knack for getting things done by whatever means are at hand: a clever,
-        resourceful fix where the usual way doesn't exist.
+        <span class="word">{definition.word}</span> <span class="pron">{definition.pronounced}</span> <span class="pos">{definition.language}</span><br />
+        {definition.meaning}
       </p>
       <nav class="links">
         {links.map((l) => <a href={l.href}>{l.label}{l.ext && <span class="arr" aria-hidden="true">↗</span>}</a>)}
@@ -112,17 +111,8 @@ const links = hasCv ? [...site.links, { label: 'CV', href: `/${cvFile}`, ext: tr
     <section class="sec">
       <h2 class="label">About</h2>
       <div class="about">
-        <!-- Add a detail or two: which sports you play, a dish you're working on, a trip that changed your mind about something. -->
-        <p>
-          Born and raised in Mumbai. A bona fide Indian at heart, forever with global aspirations.
-          Deeply curious about the world and how it works.
-        </p>
-        <p>
-          Mostly I find out by trying things. Experimenting drives me at work and well beyond it: in the
-          kitchen, on the road, in how I spend my days. Try something, pay attention to what happens, keep what works.
-        </p>
-        <p>An avid sportsperson.</p>
-        <p class="muted">I speak Hindi and English. My Portuguese and French are a work in progress.</p>
+        {about.map((para) => <p set:html={rich(para)} />)}
+        <p class="muted">{languages}</p>
       </div>
     </section>
   </main>
@@ -166,7 +156,7 @@ const links = hasCv ? [...site.links, { label: 'CV', href: `/${cvFile}`, ext: tr
   .cover-wrap { margin-top: clamp(3.5rem, 9vh, 5rem); }
 
   .intro { margin-top: clamp(3.5rem, 9vh, 5rem); font-size: 1.15rem; line-height: 1.55; }
-  .intro em { font-family: var(--serif); font-size: 1.12em; color: var(--red); }
+  .intro :global(em) { font-family: var(--serif); font-size: 1.12em; color: var(--red); }
   .def { margin-top: 1.4rem; padding-left: 1rem; border-left: 1px solid var(--line); font-size: 0.92rem; line-height: 1.55; color: var(--muted); max-width: 30rem; }
   .def .word { font: italic 400 1.15rem var(--serif); color: var(--red); }
   .def .pron, .def .pos { font: 400 0.72rem var(--mono); color: var(--faint); margin-left: 0.35rem; }
