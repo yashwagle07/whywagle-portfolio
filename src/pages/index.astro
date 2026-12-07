@@ -18,8 +18,13 @@ import { site, experimenting, reading, ideas, writing, research, work } from '..
 
     <section class="intro rise d3">
       <p>
-        I'm Yash. I'm curious about how things work, and I usually find out by trying things:
-        at work, in the kitchen, on the road. This is where I keep what I'm thinking about, reading and making.
+        I'm Yash, a jack of all trades. Think of me as an Indian army knife: the Swiss Army knife,
+        with a bit of <em>jugaad</em> built in.
+      </p>
+      <p class="def">
+        <span class="word">jugaad</span> <span class="pron">/joo-gaad/</span> <span class="pos">Hindi</span><br />
+        The Indian knack for getting things done by whatever means are at hand: a clever,
+        resourceful fix where the usual way doesn't exist.
       </p>
       <nav class="links">
         {site.links.map((l) => <a href={l.href}>{l.label}{l.ext && <span class="arr" aria-hidden="true">↗</span>}</a>)}
@@ -40,17 +45,32 @@ import { site, experimenting, reading, ideas, writing, research, work } from '..
         <div>
           <h3 class="sub">Reading</h3>
           <ul class="list">
-            {reading.map((r) => <li><span class="t">{r.title}</span> <span class="muted">{r.by}</span></li>)}
+            {reading.map((r) => <li class="book"><span class="t">{r.title}</span><span class="muted">{r.by}</span></li>)}
           </ul>
         </div>
       </div>
     </section>
 
     <section class="sec">
-      <h2 class="label">Ideas</h2>
-      <ol class="ideas">
-        {ideas.map((i) => <li><p>{i.text}</p></li>)}
-      </ol>
+      <h2 class="label">Work</h2>
+      <ul class="list stack">
+        {work.map((w) => (
+          <li>
+            <span><span class="t">{w.title}</span> <span class="muted">{w.note}</span></span>
+            <span class="skills">{w.skills}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="small muted after">More on <a href="https://www.linkedin.com/in/yashswagle">LinkedIn</a>, or ask me for a CV.</p>
+    </section>
+
+    <section class="sec">
+      <h2 class="label">Research</h2>
+      <ul class="list stack">
+        {research.map((r) => (
+          <li><a href={r.href} class="t">{r.title}</a><span class="muted small">{r.venue}</span></li>
+        ))}
+      </ul>
     </section>
 
     <section class="sec">
@@ -69,39 +89,25 @@ import { site, experimenting, reading, ideas, writing, research, work } from '..
     </section>
 
     <section class="sec">
-      <h2 class="label">Research</h2>
-      <ul class="list stack">
-        {research.map((r) => (
-          <li><a href={r.href} class="t">{r.title}</a><span class="muted small">{r.venue}</span></li>
-        ))}
-      </ul>
-    </section>
-
-    <section class="sec">
-      <h2 class="label">Work</h2>
-      <ul class="list stack">
-        {work.map((w) => (
-          <li>
-            <span><span class="t">{w.title}</span> <span class="muted">{w.note}</span></span>
-            <span class="skills">{w.skills}</span>
-          </li>
-        ))}
-      </ul>
-      <p class="small muted after">More on <a href="https://www.linkedin.com/in/yashswagle">LinkedIn</a>, or ask me for a CV.</p>
+      <h2 class="label">Ideas</h2>
+      {ideas.length > 0
+        ? <ol class="ideas">{ideas.map((i) => <li><p>{i.text}</p></li>)}</ol>
+        : <p class="muted small">Collecting these. Check back soon.</p>}
     </section>
 
     <section class="sec">
       <h2 class="label">About</h2>
       <div class="about">
-        <!-- Add a detail or two: your neighbourhood in Mumbai, which sports you play, a dish you're working on, a trip that changed your mind about something. -->
+        <!-- Add a detail or two: which sports you play, a dish you're working on, a trip that changed your mind about something. -->
         <p>
-          I grew up in Mumbai and studied economics there, then moved to Lisbon in 2022.
-          I'm an avid sportsperson.
+          Born and raised in Mumbai. A bona fide Indian at heart, forever with global aspirations.
+          Deeply curious about the world and how it works.
         </p>
         <p>
-          Experimenting is what drives me, and not only at work. I do it with food, with travel, and with
-          how I spend my days: try something, pay attention to what happens, keep what works.
+          Mostly I find out by trying things. Experimenting drives me at work and well beyond it: in the
+          kitchen, on the road, in how I spend my days. Try something, pay attention to what happens, keep what works.
         </p>
+        <p>An avid sportsperson.</p>
         <p class="muted">I speak Hindi and English. My Portuguese and French are a work in progress.</p>
       </div>
     </section>
@@ -128,7 +134,11 @@ import { site, experimenting, reading, ideas, writing, research, work } from '..
   .quote cite { font-style: normal; }
 
   .intro { margin-top: clamp(4rem, 10vh, 6rem); font-size: 1.15rem; line-height: 1.55; }
-  .links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin-top: 1.4rem; font-size: 1rem; }
+  .intro em { font-family: var(--serif); font-size: 1.12em; }
+  .def { margin-top: 1.4rem; padding-left: 1rem; border-left: 1px solid var(--line); font-size: 0.92rem; line-height: 1.55; color: var(--muted); max-width: 30rem; }
+  .def .word { font: italic 400 1.15rem var(--serif); color: var(--fg); }
+  .def .pron, .def .pos { font: 400 0.72rem var(--mono); color: var(--faint); margin-left: 0.35rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin-top: 1.8rem; font-size: 1rem; }
   .arr { font-size: 0.8em; margin-left: 0.15em; color: var(--muted); }
 
   .sec { margin-top: 5.5rem; }
@@ -142,6 +152,7 @@ import { site, experimenting, reading, ideas, writing, research, work } from '..
   a.t:hover { text-decoration-color: currentColor; }
   .tag { font: 400 0.7rem/1 var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 0.2rem 0.45rem; margin-left: 0.5rem; vertical-align: 0.15em; white-space: nowrap; }
 
+  .book { display: flex; flex-direction: column; }
   .split { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2.5rem; }
 
   .rows li { display: flex; align-items: baseline; gap: 0.5rem; }
@@ -162,7 +173,8 @@ import { site, experimenting, reading, ideas, writing, research, work } from '..
   .foot { display: flex; justify-content: space-between; margin-top: 7rem; padding: 1.5rem 0 3.5rem; border-top: 1px solid var(--line); font-size: 0.88rem; color: var(--muted); }
 
   @media (max-width: 36rem) {
-    .split { grid-template-columns: 1fr; gap: 1.8rem; }
+    .book { display: flex; flex-direction: column; }
+  .split { grid-template-columns: 1fr; gap: 1.8rem; }
     .rows li { flex-wrap: wrap; }
   }
 </style>

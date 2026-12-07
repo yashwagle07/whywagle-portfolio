@@ -30,12 +30,8 @@ export const reading = [
 
 // ── Ideas ─────────────────────────────────────────────────
 // A running list. Add new ones at the top with the month.
-export const ideas = [
-  { date: 'Dec 2026', text: 'Before you try to understand a thing, look at what surrounds it.' },
-  { date: 'Dec 2026', text: 'The features are the mechanism. The change they cause is the value.' },
-  { date: 'Dec 2026', text: 'Certainty without visible reasoning is just confidence.' },
-  { date: 'Dec 2026', text: "Be right about what you know, and honest about what you don't. That's what compounds." },
-  { date: 'Dec 2026', text: 'Whenever someone jumps, ask who they are performing for.' },
+export const ideas: { date: string; text: string }[] = [
+  // { date: 'Jan 2027', text: 'Your idea here.' },
 ];
 
 // ── Writing ───────────────────────────────────────────────
