@@ -41,7 +41,7 @@ export const about = [
   'Mostly I find out by trying things. Experimenting drives me at work and well beyond it: in the kitchen, on the road, in how I spend my days. Try something, pay attention to what happens, keep what works.',
   'An avid sportsperson.',
 ];
-export const languages = 'I speak Hindi and English. My Portuguese and French are a work in progress.';
+export const languages = 'I speak English, Marathi and Hindi. My Portuguese and French are a work in progress.';
 
 // ── Currently ─────────────────────────────────────────────
 // What I'm trying out. Keep it to 2–3 lines.
