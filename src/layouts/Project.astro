@@ -1,0 +1,43 @@
+---
+import Base from './Base.astro';
+const { frontmatter } = Astro.props;
+const { title, summary, org, period, role, outcomes = [], link } = frontmatter;
+---
+<Base title={title} description={summary}>
+  <article class="wrap">
+    <header class="head">
+      <p class="label rise">{org} · {period}</p>
+      <h1 class="rise rise-2">{title}</h1>
+      <p class="summary rise rise-3">{summary}</p>
+    </header>
+
+    <dl class="facts">
+      <div><dt class="label">Role</dt><dd>{role}</dd></div>
+      {outcomes.length > 0 && (
+        <div><dt class="label">Outcome</dt><dd><ul>{outcomes.map((o: string) => <li>{o}</li>)}</ul></dd></div>
+      )}
+      {link && (
+        <div><dt class="label">Read more</dt><dd><a href={link.href}>{link.label} ↗</a></dd></div>
+      )}
+    </dl>
+
+    <div class="prose body">
+      <slot />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .head { padding-block: 5rem 2.5rem; }
+  .head h1 { font-size: clamp(2.1rem, 5vw, 3.1rem); margin: 1rem 0 1.2rem; max-width: 20ch; }
+  .summary { font: 400 1.25rem/1.5 var(--serif); color: var(--muted); max-width: 34rem; margin: 0; }
+  .facts { border-block: 1px solid var(--rule); margin: 0 0 3rem; padding: 0.4rem 0; }
+  .facts > div { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding: 0.9rem 0; }
+  .facts > div + div { border-top: 1px solid var(--rule); }
+  .facts dt { padding-top: 0.35rem; }
+  .facts dd { margin: 0; }
+  .facts ul { margin: 0; padding: 0; list-style: none; }
+  .facts li + li { margin-top: 0.3rem; }
+  .body :global(h2:first-child) { margin-top: 0; }
+  @media (max-width: 34rem) { .facts > div { grid-template-columns: 1fr; gap: 0.3rem; } }
+</style>
