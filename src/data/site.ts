@@ -1,94 +1,93 @@
-// Everything personal lives here. Edit this file to update the site.
+// Everything on the homepage lives here. Edit, save, push: it goes live.
 
 export const site = {
   name: 'Yash Wagle',
-  role: 'Product & strategy',
-  location: 'Lisbon, Portugal',
+  location: 'Lisbon',
   timezone: 'Europe/Lisbon',
   email: 'yashswagle@gmail.com',
   updated: 'December 2026',
-  description:
-    'Yash Wagle: product, strategy and systems thinking, from Lisbon. Notes on what I build, what I write, and what I am figuring out right now.',
+  description: 'Yash Wagle. Ideas, experiments, writing and what I am reading right now. Lisbon.',
   links: [
     { label: 'Email', href: 'mailto:yashswagle@gmail.com' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/yashswagle' },
-    { label: 'Medium', href: 'https://medium.com/@yashswagle' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/yashswagle', ext: true },
+    { label: 'Medium', href: 'https://medium.com/@yashswagle', ext: true },
   ],
 };
 
-// "Now": what I'm up to. Update every month or two and change `site.updated`.
-export const now = [
-  {
-    title: 'Systems thinking, applied to agents',
-    body: 'Experimenting with agentic orchestration: taking the habit of mapping a system before touching it, and using it to design and optimise agent workflows.',
-  },
-  {
-    title: 'A zero-to-one experiment, on myself',
-    body: "Testing a system for taking as many ideas as possible from ideation to execution. I've designed an experiment to collect real data on what works for me rather than going on gut feel. Write-up in progress.",
-    tag: 'WIP',
-  },
-  {
-    title: 'Day job',
-    body: 'Building go-to-market and product at Value for Health CoLAB, mostly in healthcare.',
-  },
+// ── Currently ─────────────────────────────────────────────
+// What I'm trying out. Keep it to 2–3 lines.
+export const experimenting = [
+  { title: 'Agent workflows', note: 'designing how AI agents hand work to each other, and mapping them like any other process' },
+  { title: 'Zero to one', note: 'an experiment, with real data, on how many ideas I can take from first thought to finished thing', tag: 'write-up soon' },
 ];
 
-// Lines from my own writing that I keep coming back to.
+// What I'm reading. Newest first.
+export const reading = [
+  { title: 'Aligning Strategy and Sales', by: 'Frank V. Cespedes' },
+  { title: 'The Politics of Design', by: 'Ruben Pater' },
+  { title: 'The Count of Monte Cristo', by: 'Alexandre Dumas' },
+];
+
+// ── Ideas ─────────────────────────────────────────────────
+// A running list. Add new ones at the top with the month.
 export const ideas = [
-  { text: 'Before you try to understand a thing, map the system it lives in.' },
-  { text: 'The features were the mechanism. The system change was the value.' },
-  { text: 'Certainty without visible reasoning is just confidence.' },
-  { text: "What compounds is a track record of being right about what you know and honest about what you don't." },
+  { date: 'Dec 2026', text: 'Before you try to understand a thing, look at what surrounds it.' },
+  { date: 'Dec 2026', text: 'The features are the mechanism. The change they cause is the value.' },
+  { date: 'Dec 2026', text: 'Certainty without visible reasoning is just confidence.' },
+  { date: 'Dec 2026', text: "Be right about what you know, and honest about what you don't. That's what compounds." },
+  { date: 'Dec 2026', text: 'Whenever someone jumps, ask who they are performing for.' },
 ];
 
+// ── Writing ───────────────────────────────────────────────
 export const writing = [
   {
-    title: 'Before You Price Anything, Map the System It Lives In',
+    title: 'Before you price anything, map the system it lives in',
     href: 'https://medium.com/@yashswagle/before-you-price-anything-map-the-system-it-lives-in-bda47764945e',
-    date: 'May 2026',
-    blurb: 'On pricing a medical device by first drawing the whole care pathway it enters, and why most systems never get drawn end to end.',
+    date: '2026',
   },
-  {
-    title: 'On Conciseness',
-    href: 'https://medium.com/@yashswagle/on-conciseness-749ed092f5a4',
-    date: 'Oct 2023',
-    blurb: 'A short riff on the people who jump and the people who ponder, and who each of them is performing for. Fair warning: strong language.',
-  },
-  {
-    title: 'The zero-to-one experiment',
-    date: 'Coming soon',
-    blurb: 'What happened when I tried to measure my own path from idea to execution.',
-    wip: true,
-  },
+  { title: 'On conciseness', href: 'https://medium.com/@yashswagle/on-conciseness-749ed092f5a4', date: '2023', note: 'strong language' },
+  { title: 'The zero-to-one experiment', date: 'soon', wip: true },
 ];
 
-export const publications = [
+export const research = [
   {
-    title: 'Artificial intelligence for algorithmic trading digital assets: evidence from the Counter-Strike 2 skin market',
-    venue: 'Frontiers in Artificial Intelligence',
-    year: '2025',
-    authors: 'Guede-Fernández, F., Wagle, Y., Dias, P., et al.',
+    title: 'AI for algorithmic trading of digital assets',
+    venue: 'Frontiers in Artificial Intelligence, 2025',
     href: 'https://doi.org/10.3389/frai.2025.1702924',
   },
   {
-    title: 'Legal frameworks for blockchain applications: a comparative study with implications for innovation in Europe',
-    venue: 'Frontiers in Blockchain',
-    year: '2025',
-    authors: 'Von Hafe, F., Wagle, Y., Guede-Fernández, F., et al.',
+    title: 'Legal frameworks for blockchain applications in Europe',
+    venue: 'Frontiers in Blockchain, 2025',
     href: 'https://doi.org/10.3389/fbloc.2025.1655230',
   },
   {
-    title: 'Blockchain-based skin marketplaces in Counter-Strike 2: a comprehensive survey',
-    venue: 'Working paper, SSRN',
-    year: '2025',
-    authors: 'Antunes, R., Dias, P., von Hafe, F., Wagle, Y., et al.',
+    title: 'Blockchain-based skin marketplaces in Counter-Strike 2',
+    venue: 'Working paper, SSRN, 2025',
     href: 'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5389950',
   },
 ];
 
-export const path = [
-  { when: '2024 – now', what: 'Value for Health CoLAB, Lisbon', detail: 'Intern → Behavioural Economist → Business Developer, Product & Strategy' },
-  { when: '2022 – 2024', what: 'Católica Lisbon School of Business & Economics', detail: 'MSc, Psychology in Business and Economics' },
-  { when: '2021 – 2022', what: 'Meghnad Desai Academy of Economics, Mumbai', detail: 'Postgraduate, Behavioural Economics & Data Science' },
-  { when: '2018 – 2021', what: 'Jai Hind College, Mumbai', detail: 'BA, Economics and Management' },
+// ── Work ──────────────────────────────────────────────────
+// An overview, not a CV. One line each, plus what it took.
+export const work = [
+  {
+    title: 'A sales process from zero',
+    note: 'built a lab’s first way of finding and winning clients; half the opportunities closed',
+    skills: 'go-to-market · business development',
+  },
+  {
+    title: 'A stalled product, shipped',
+    note: 'cut a two-and-a-half-year-old roadmap down and delivered it in three months',
+    skills: 'product scoping · delivery',
+  },
+  {
+    title: 'Pricing for the NHS',
+    note: 'a value-based price for a medical device entering the UK, showing 3.7× return',
+    skills: 'pricing · health economics',
+  },
+  {
+    title: 'Research',
+    note: 'methods and papers on digital health, blockchain and digital asset markets',
+    skills: 'research design · decision modelling',
+  },
 ];

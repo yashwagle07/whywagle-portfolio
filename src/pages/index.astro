@@ -1,247 +1,168 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, now, ideas, writing, publications, path } from '../data/site';
-
-const projects = Object.values(import.meta.glob('./work/*.md', { eager: true }))
-  .map((p: any) => ({ ...p.frontmatter, url: p.url }))
-  .sort((a: any, b: any) => (a.order ?? 99) - (b.order ?? 99));
-const pad = (n: number) => String(n).padStart(2, '0');
+import { site, experimenting, reading, ideas, writing, research, work } from '../data/site';
 ---
 <Base>
-  <section class="wrap hero">
-    <figure class="epigraph rise">
-      <blockquote>
-        <h1>“A little flesh, a little breath, and a reason to rule all—that is my life.”</h1>
+  <header class="col top rise">
+    <a href="/" class="name">{site.name}</a>
+    <span class="where">{site.location} <span data-clock={site.timezone}></span></span>
+  </header>
+
+  <main class="col">
+    <figure class="quote">
+      <blockquote class="rise d1">
+        <h1>A little flesh, a little breath, and a reason to rule all—that is my life.</h1>
       </blockquote>
-      <figcaption class="label">Marcus Aurelius, <cite>Meditations</cite></figcaption>
+      <figcaption class="muted rise d2">Marcus Aurelius, <cite>Meditations</cite></figcaption>
     </figure>
-    <div class="intro rise rise-2">
-      <p class="hi">Hi, I'm Yash. I look for the <em>shape</em> of things: how a system really works, where it leaks, and what small change would make it work better.</p>
+
+    <section class="intro rise d3">
       <p>
-        I do product and strategy at Value for Health CoLAB in Lisbon. My background is in behavioural
-        economics. In practice that means I care less about the thing itself and more about what's around it:
-        the handoffs, the bottlenecks, the places where time and money quietly pile up. In my experience that's
-        usually where the good stuff is.
+        I'm Yash. I'm curious about how things work, and I usually find out by trying things:
+        at work, in the kitchen, on the road. This is where I keep what I'm thinking about, reading and making.
       </p>
-      <p>
-        This site is a working notebook: what I've built, what I'm writing, and what I'm trying to figure out right now.
-      </p>
-    </div>
-  </section>
+      <nav class="links">
+        {site.links.map((l) => <a href={l.href}>{l.label}{l.ext && <span class="arr" aria-hidden="true">↗</span>}</a>)}
+      </nav>
+    </section>
 
-  <section id="now" class="wrap block now">
-    <header class="sec-head">
-      <h2 class="label"><span class="dot" aria-hidden="true"></span>Now</h2>
-      <span class="label faint">Updated {site.updated}</span>
-    </header>
-    <ol class="now-list">
-      {now.map((n) => (
-        <li>
-          <h3>{n.title}{n.tag && <span class="tag">{n.tag}</span>}</h3>
-          <p>{n.body}</p>
-        </li>
-      ))}
-    </ol>
-  </section>
-
-  <section id="work" class="wrap block">
-    <header class="sec-head">
-      <h2 class="label">Things I've worked on</h2>
-    </header>
-    <ol class="work">
-      {projects.map((p: any, i: number) => (
-        <li>
-          <a href={p.url}>
-            <span class="num label">{pad(i + 1)}</span>
-            <span class="w-main">
-              <span class="w-title">{p.title}</span>
-              <span class="w-sum">{p.summary}</span>
-            </span>
-            <span class="arrow" aria-hidden="true">→</span>
-          </a>
-        </li>
-      ))}
-    </ol>
-  </section>
-
-  <section id="ideas" class="block ideas">
-    <div class="wrap">
-      <header class="sec-head">
-        <h2 class="label">Ideas I keep coming back to</h2>
-      </header>
-      <ul class="idea-list">
-        {ideas.map((d) => <li><blockquote>{d.text}</blockquote></li>)}
-      </ul>
-      <p class="idea-src">
-        From <a href={writing[0].href}>my essay on systems and pricing</a>. It's the first in a series on mental models.
-      </p>
-    </div>
-  </section>
-
-  <section id="writing" class="wrap block">
-    <header class="sec-head">
-      <h2 class="label">Writing</h2>
-    </header>
-    <ul class="list">
-      {writing.map((w) => (
-        <li>
-          {w.wip ? (
-            <div class="item wip">
-              <span class="num label">{w.date}</span>
-              <span class="w-main">
-                <span class="w-title">{w.title} <span class="tag">WIP</span></span>
-                <span class="w-sum">{w.blurb}</span>
-              </span>
-            </div>
-          ) : (
-            <a href={w.href} class="item">
-              <span class="num label">{w.date}</span>
-              <span class="w-main">
-                <span class="w-title">{w.title} <span class="ext">↗</span></span>
-                <span class="w-sum">{w.blurb}</span>
-              </span>
-            </a>
-          )}
-        </li>
-      ))}
-    </ul>
-
-    <h3 class="label sub">Research</h3>
-    <p class="note">Three co-authored papers from a European-funded blockchain research consortium.</p>
-    <ul class="pubs">
-      {publications.map((p) => (
-        <li>
-          <a href={p.href} class="pub">
-            <span class="p-title">{p.title} <span class="ext">↗</span></span>
-            <span class="p-meta">{p.authors} <em>{p.venue}</em>, {p.year}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section id="about" class="wrap block">
-    <header class="sec-head">
-      <h2 class="label">About</h2>
-    </header>
-    <div class="about">
-      <div class="prose">
-        <p>
-          I grew up in Mumbai, studied economics there, then moved to Lisbon for a master's in psychology in business
-          and economics. I joined Value for Health CoLAB as an intern researching business models and was asked to stay.
-          Since then I've gone from research to behavioural economics to building products and taking them to market.
-        </p>
-        <p>
-          The common thread is a habit more than a job title: I get curious about why something works the way it does,
-          draw the map, and then try to build something that fits it. These days I apply the same habit to how I work.
-          I'm AI-first, building my own agents, skills and workflows, and treating my own productivity as an experiment.
-        </p>
-        <p>
-          I speak Hindi and English, and my Portuguese and French are coming along slowly.
-        </p>
-        <p class="hello">
-          If you're building something early, want to think through a messy problem, or just want to compare notes,
-          <a href={`mailto:${site.email}`}>say hello</a>.
-        </p>
+    <section class="sec">
+      <h2 class="label">Currently</h2>
+      <div class="split">
+        <div>
+          <h3 class="sub">Experimenting</h3>
+          <ul class="list">
+            {experimenting.map((e) => (
+              <li><span class="t">{e.title}</span> <span class="muted">{e.note}</span>{e.tag && <span class="tag">{e.tag}</span>}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 class="sub">Reading</h3>
+          <ul class="list">
+            {reading.map((r) => <li><span class="t">{r.title}</span> <span class="muted">{r.by}</span></li>)}
+          </ul>
+        </div>
       </div>
-      <ol class="path">
-        {path.map((s) => (
+    </section>
+
+    <section class="sec">
+      <h2 class="label">Ideas</h2>
+      <ol class="ideas">
+        {ideas.map((i) => <li><p>{i.text}</p></li>)}
+      </ol>
+    </section>
+
+    <section class="sec">
+      <h2 class="label">Writing</h2>
+      <ul class="list rows">
+        {writing.map((w) => (
           <li>
-            <span class="label">{s.when}</span>
-            <span class="p-what">{s.what}</span>
-            <span class="p-detail">{s.detail}</span>
+            {w.wip
+              ? <span class="t muted">{w.title}</span>
+              : <a href={w.href} class="t">{w.title}</a>}
+            {w.note && <span class="tag">{w.note}</span>}
+            <span class="date">{w.date}</span>
           </li>
         ))}
-      </ol>
-    </div>
-  </section>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <h2 class="label">Research</h2>
+      <ul class="list stack">
+        {research.map((r) => (
+          <li><a href={r.href} class="t">{r.title}</a><span class="muted small">{r.venue}</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="sec">
+      <h2 class="label">Work</h2>
+      <ul class="list stack">
+        {work.map((w) => (
+          <li>
+            <span><span class="t">{w.title}</span> <span class="muted">{w.note}</span></span>
+            <span class="skills">{w.skills}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="small muted after">More on <a href="https://www.linkedin.com/in/yashswagle">LinkedIn</a>, or ask me for a CV.</p>
+    </section>
+
+    <section class="sec">
+      <h2 class="label">About</h2>
+      <div class="about">
+        <!-- Add a detail or two: your neighbourhood in Mumbai, which sports you play, a dish you're working on, a trip that changed your mind about something. -->
+        <p>
+          I grew up in Mumbai and studied economics there, then moved to Lisbon in 2022.
+          I'm an avid sportsperson.
+        </p>
+        <p>
+          Experimenting is what drives me, and not only at work. I do it with food, with travel, and with
+          how I spend my days: try something, pay attention to what happens, keep what works.
+        </p>
+        <p class="muted">I speak Hindi and English. My Portuguese and French are a work in progress.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="col foot">
+    <a href={`mailto:${site.email}`}>Say hello</a>
+    <span>Updated {site.updated}</span>
+  </footer>
 </Base>
 
 <style>
-  .hero { padding-block: clamp(4.5rem, 12vw, 8rem) 0; }
-  .epigraph { margin: 0 0 3.5rem; }
-  .epigraph blockquote { margin: 0; }
-  .epigraph h1 { font-size: clamp(2.3rem, 6vw, 3.8rem); line-height: 1.1; font-style: italic; max-width: 20ch; text-indent: -0.4em; }
-  .epigraph figcaption { margin-top: 1.4rem; }
-  .epigraph cite { font-style: normal; }
-  .hi { font: 400 1.35rem/1.45 var(--serif); }
-  .hi em { font-style: italic; color: var(--accent); }
-  .intro { max-width: 35rem; }
-  .intro p { margin: 0 0 1em; }
-  .intro p + p { color: var(--muted); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; padding-top: 3.5rem; font-size: 0.95rem; }
+  .name { font-weight: 500; text-decoration: none; }
+  .where { color: var(--muted); font-variant-numeric: tabular-nums; }
 
-  .block { padding-top: 6.5rem; scroll-margin-top: 1rem; }
-  .sec-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 1rem; border-bottom: 1px solid var(--rule); }
-  .faint { color: var(--faint); }
-
-  /* Now */
-  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 0.6rem; vertical-align: 1px; }
-  @media (prefers-reduced-motion: no-preference) {
-    .dot { animation: pulse 2.4s ease-in-out infinite; }
-    @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 45%, transparent); } 50% { box-shadow: 0 0 0 6px transparent; } }
+  .quote { margin: clamp(5rem, 16vh, 9rem) 0 0; }
+  .quote blockquote { margin: 0; }
+  .quote h1 {
+    font: italic 400 clamp(2rem, 6.2vw, 3.1rem)/1.12 var(--serif);
+    letter-spacing: -0.02em; text-wrap: balance; margin-left: -0.04em;
   }
-  .now-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0 2rem; }
-  .now-list li { padding-top: 1.4rem; }
-  .now-list h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
-  .now-list p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-  .tag {
-    font: 500 0.62rem/1 var(--mono); letter-spacing: 0.08em; color: var(--accent);
-    border: 1px solid currentColor; border-radius: 999px; padding: 0.22rem 0.45rem; margin-left: 0.5rem; vertical-align: 0.3em;
-  }
+  .quote figcaption { margin-top: 1.25rem; font-size: 0.9rem; }
+  .quote cite { font-style: normal; }
 
-  /* Lists */
-  .work, .list, .pubs { list-style: none; margin: 0; padding: 0; }
-  .work li a, .list .item {
-    display: grid; grid-template-columns: 6.5rem 1fr auto; gap: 1rem;
-    padding: 1.5rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: inherit;
-  }
-  .list .item { grid-template-columns: 6.5rem 1fr; }
-  .num { padding-top: 0.55rem; }
-  .w-main { display: flex; flex-direction: column; gap: 0.35rem; }
-  .w-title { font: 400 1.45rem/1.25 var(--serif); letter-spacing: -0.005em; transition: color .2s, transform .3s cubic-bezier(.2,.7,.2,1); }
-  .w-sum { color: var(--muted); font-size: 0.97rem; max-width: 34rem; }
-  .ext { font-family: var(--sans); font-size: 0.85rem; color: var(--faint); }
-  .arrow { align-self: center; color: var(--faint); transition: transform .25s, color .2s; }
-  .work li a:hover .w-title, .list a.item:hover .w-title { color: var(--accent); transform: translateX(3px); }
-  .work li a:hover .arrow { transform: translateX(5px); color: var(--accent); }
-  .wip .w-title { color: var(--muted); }
+  .intro { margin-top: clamp(4rem, 10vh, 6rem); font-size: 1.15rem; line-height: 1.55; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin-top: 1.4rem; font-size: 1rem; }
+  .arr { font-size: 0.8em; margin-left: 0.15em; color: var(--muted); }
 
-  /* Ideas */
-  .ideas { margin-top: 6.5rem; padding-block: 4.5rem; background: var(--ink); color: var(--paper); }
-  .ideas .sec-head { border-color: color-mix(in oklab, var(--paper) 18%, transparent); }
-  .ideas .label { color: color-mix(in oklab, var(--paper) 60%, transparent); }
-  .idea-list { list-style: none; margin: 0; padding: 0; counter-reset: idea; }
-  .idea-list li { counter-increment: idea; display: grid; grid-template-columns: 2.5rem 1fr; padding: 1.6rem 0; border-bottom: 1px solid color-mix(in oklab, var(--paper) 12%, transparent); }
-  .idea-list li::before { content: counter(idea, decimal-leading-zero); font: 500 0.72rem/1 var(--mono); color: color-mix(in oklab, var(--paper) 45%, transparent); padding-top: 0.75rem; }
-  .idea-list blockquote { margin: 0; font: italic 400 clamp(1.4rem, 3.4vw, 1.9rem)/1.3 var(--serif); letter-spacing: -0.01em; text-wrap: balance; }
-  .idea-src { margin: 1.6rem 0 0; font-size: 0.88rem; color: color-mix(in oklab, var(--paper) 60%, transparent); }
-  .idea-src a:hover { color: var(--paper); }
-  .ideas + .block { padding-top: 6.5rem; }
+  .sec { margin-top: 5.5rem; }
+  .label { color: var(--muted); margin-bottom: 1.1rem; }
+  .sub { font-size: 0.85rem; color: var(--faint); margin-bottom: 0.6rem; }
 
-  /* Research */
-  .sub { margin-top: 3.5rem; }
-  .note { color: var(--muted); margin: 0.9rem 0 0.4rem; font-size: 0.97rem; }
-  .pub { display: flex; flex-direction: column; gap: 0.25rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
-  .pubs li:last-child .pub { border-bottom: 0; }
-  .p-title { font: 400 1.1rem/1.35 var(--serif); transition: color .2s; }
-  .pub:hover .p-title { color: var(--accent); }
-  .p-meta { font-size: 0.85rem; color: var(--muted); }
+  .list { list-style: none; margin: 0; padding: 0; }
+  .list li { padding: 0.3rem 0; }
+  .t { font-weight: 500; }
+  a.t { text-decoration-color: transparent; }
+  a.t:hover { text-decoration-color: currentColor; }
+  .tag { font: 400 0.7rem/1 var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 0.2rem 0.45rem; margin-left: 0.5rem; vertical-align: 0.15em; white-space: nowrap; }
 
-  /* About */
-  .about { display: grid; gap: 3rem; padding-top: 1.6rem; }
-  .hello { font: 400 1.2rem/1.5 var(--serif); }
-  .path { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
-  .path li { display: grid; grid-template-columns: 6.5rem 1fr; column-gap: 1rem; padding: 0.9rem 0; border-bottom: 1px solid var(--rule); }
-  .path .label { grid-row: span 2; padding-top: 0.3rem; }
-  .p-what { font-weight: 500; }
-  .p-detail { color: var(--muted); font-size: 0.92rem; }
+  .split { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2.5rem; }
 
-  @media (max-width: 34rem) {
-    .work li a, .list .item { grid-template-columns: 1fr auto; gap: 0.5rem 1rem; }
-    .list .item { grid-template-columns: 1fr; }
-    .num { grid-column: 1 / -1; padding-top: 0; }
-    .path li { grid-template-columns: 1fr; }
-    .path .label { grid-row: auto; margin-bottom: 0.3rem; }
-    .idea-list li { grid-template-columns: 2rem 1fr; }
+  .rows li { display: flex; align-items: baseline; gap: 0.5rem; }
+  .rows .date { margin-left: auto; padding-left: 1rem; font: 400 0.8rem var(--mono); color: var(--faint); white-space: nowrap; }
+
+  .stack li { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.45rem 0; }
+  .small { font-size: 0.88rem; }
+  .skills { font: 400 0.74rem/1.6 var(--mono); color: var(--faint); }
+  .after { margin-top: 1rem; }
+
+  .ideas { list-style: none; margin: 0; padding: 0; counter-reset: i; }
+  .ideas li { counter-increment: i; display: grid; grid-template-columns: 2rem 1fr; padding: 0.55rem 0; }
+  .ideas li::before { content: counter(i, decimal-leading-zero); font: 400 0.72rem/2.4 var(--mono); color: var(--faint); }
+  .ideas p { font: 400 1.3rem/1.4 var(--serif); letter-spacing: -0.005em; }
+
+  .about { display: grid; gap: 1rem; }
+
+  .foot { display: flex; justify-content: space-between; margin-top: 7rem; padding: 1.5rem 0 3.5rem; border-top: 1px solid var(--line); font-size: 0.88rem; color: var(--muted); }
+
+  @media (max-width: 36rem) {
+    .split { grid-template-columns: 1fr; gap: 1.8rem; }
+    .rows li { flex-wrap: wrap; }
   }
 </style>
