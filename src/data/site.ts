@@ -105,18 +105,19 @@ export const research = [
 export const work = [
   {
     title: 'A sales process from zero',
-    note: 'built a lab’s first way of finding and winning clients; half the opportunities closed',
+    note: 'built the lab’s first business development motion; from GTM to P&L ',
     skills: 'go-to-market · business development',
   },
   {
     title: 'A stalled product, shipped',
+    href: 'https://www.worthmed.com/',
     note: 'cut a two-and-a-half-year-old roadmap down and delivered it in three months',
-    skills: 'product scoping · delivery',
+    skills: 'product management · scoping & delivery',
   },
   {
     title: 'Pricing for the NHS',
-    note: 'a value-based price for a medical device entering the UK, showing 3.7× return',
-    skills: 'pricing · health economics',
+    note: ' value-based price for a medical device entering the UK, with a 3.7× ROI',
+    skills: 'price modelling · health economics',
   },
   {
     title: 'Research',
