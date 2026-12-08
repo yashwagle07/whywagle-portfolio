@@ -5,7 +5,11 @@ import Cover from '../components/Cover.astro';
 import { site, intro, definition, about, languages, experimenting, reading, ideas, writing, research, work, cvFile } from '../data/site';
 // *word* → <em>word</em>; everything else is escaped.
 const esc = (x: string) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const rich = (x: string) => esc(x).replace(/\*([^*]+)\*/g, '<em>$1</em>');
+// [text](https://link) → link (external ones open in a new tab).
+const rich = (x: string) => esc(x)
+  .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) =>
+    /^https?:/.test(u) ? `<a href="${u}" target="_blank" rel="noopener">${t}</a>` : `<a href="${u}">${t}</a>`)
+  .replace(/\*([^*]+)\*/g, '<em>$1</em>');
 const hasCv = fs.existsSync(`${process.cwd()}/public/${cvFile}`);
 const links = hasCv ? [...site.links, { label: 'CV', href: `/${cvFile}`, ext: true }] : site.links;
 ---
@@ -29,7 +33,7 @@ const links = hasCv ? [...site.links, { label: 'CV', href: `/${cvFile}`, ext: tr
       <p set:html={rich(intro)} />
       <p class="def">
         <span class="word">{definition.word}</span> <span class="pron">{definition.pronounced}</span> <span class="pos">{definition.language}</span><br />
-        {definition.meaning}
+        <span set:html={rich(definition.meaning)} />
       </p>
       <nav class="links">
         {links.map((l) => <a href={l.href}>{l.label}{l.ext && <span class="arr" aria-hidden="true">↗</span>}</a>)}
@@ -43,7 +47,7 @@ const links = hasCv ? [...site.links, { label: 'CV', href: `/${cvFile}`, ext: tr
           <h3 class="sub">Experimenting</h3>
           <ul class="list">
             {experimenting.map((e) => (
-              <li><span class="t">{e.title}</span> <span class="muted">{e.note}</span>{e.tag && <span class="tag">{e.tag}</span>}</li>
+              <li>{e.href ? <a href={e.href} class="t" target="_blank" rel="noopener">{e.title}<span class="arr" aria-hidden="true">↗</span></a> : <span class="t">{e.title}</span>} <span class="muted" set:html={rich(e.note)} />{e.tag && <span class="tag">{e.tag}</span>}</li>
             ))}
           </ul>
         </div>
@@ -52,7 +56,7 @@ const links = hasCv ? [...site.links, { label: 'CV', href: `/${cvFile}`, ext: tr
           <ul class="list">
             {reading.map((r) => (
               <li class="book">
-                {r.href ? <a href={r.href} class="t">{r.title}<span class="arr" aria-hidden="true">↗</span></a> : <span class="t">{r.title}</span>}
+                {r.href ? <a href={r.href} class="t" target="_blank" rel="noopener">{r.title}<span class="arr" aria-hidden="true">↗</span></a> : <span class="t">{r.title}</span>}
                 <span class="muted">{r.by}</span>
               </li>
             ))}
@@ -66,7 +70,7 @@ const links = hasCv ? [...site.links, { label: 'CV', href: `/${cvFile}`, ext: tr
       <ul class="list stack">
         {work.map((w) => (
           <li>
-            <span><span class="t">{w.title}</span> <span class="muted">{w.note}</span></span>
+            <span>{w.href ? <a href={w.href} class="t" target="_blank" rel="noopener">{w.title}<span class="arr" aria-hidden="true">↗</span></a> : <span class="t">{w.title}</span>} <span class="muted" set:html={rich(w.note)} /></span>
             <span class="skills">{w.skills}</span>
           </li>
         ))}
@@ -81,7 +85,7 @@ const links = hasCv ? [...site.links, { label: 'CV', href: `/${cvFile}`, ext: tr
       <h2 class="label">Research</h2>
       <ul class="list stack">
         {research.map((r) => (
-          <li><a href={r.href} class="t">{r.title}</a><span class="muted small">{r.venue}</span></li>
+          <li><a href={r.href} class="t" target="_blank" rel="noopener">{r.title}</a><span class="muted small">{r.venue}</span></li>
         ))}
       </ul>
     </section>
@@ -93,7 +97,7 @@ const links = hasCv ? [...site.links, { label: 'CV', href: `/${cvFile}`, ext: tr
           <li>
             {w.wip
               ? <span class="t muted">{w.title}</span>
-              : <a href={w.href} class="t">{w.title}</a>}
+              : <a href={w.href} class="t" target="_blank" rel="noopener">{w.title}</a>}
             {w.note && <span class="tag">{w.note}</span>}
             <span class="date">{w.date}</span>
           </li>
@@ -104,7 +108,7 @@ const links = hasCv ? [...site.links, { label: 'CV', href: `/${cvFile}`, ext: tr
     <section class="sec">
       <h2 class="label">Ideas</h2>
       {ideas.length > 0
-        ? <ol class="ideas">{ideas.map((i) => <li><p>{i.text}</p></li>)}</ol>
+        ? <ol class="ideas">{ideas.map((i) => <li><p set:html={rich(i.text)} /></li>)}</ol>
         : <p class="muted small">Collecting these. Check back soon.</p>}
     </section>
 
@@ -112,7 +116,7 @@ const links = hasCv ? [...site.links, { label: 'CV', href: `/${cvFile}`, ext: tr
       <h2 class="label">About</h2>
       <div class="about">
         {about.map((para) => <p set:html={rich(para)} />)}
-        <p class="muted">{languages}</p>
+        <p class="muted" set:html={rich(languages)} />
       </div>
     </section>
   </main>

@@ -7,7 +7,11 @@
 //   • To use an apostrophe inside, wrap the text in double quotes
 //     instead:  "I'm Yash"   (or write it as  'I\'m Yash')
 //   • Every item in a list ends with a comma.
-//   • *word* in intro/about text becomes italic red.
+//   • *word* becomes italic.
+//   • Make a whole title a link: add  href: 'https://...',  to the item
+//     (works in reading, work, experimenting, writing, research).
+//   • Link a few words inside a sentence:  [these words](https://...)
+//     (works in intro, definition, about, languages, ideas, and notes).
 // ═══════════════════════════════════════════════════════════════
 
 export const site = {

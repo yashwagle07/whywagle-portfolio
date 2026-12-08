@@ -44,7 +44,17 @@ Edit it, save (commit), and the live site updates in about a minute.
 - Text goes between quotes: `'like this'`.
 - An apostrophe inside the text? Use double quotes outside: `"I'm Yash"`.
 - Every item in a list ends with a comma: `},`
-- In `intro` and `about`, `*word*` becomes italic red.
+- `*word*` becomes italic.
+
+## Links
+- **Make a whole title a link:** add `href: 'https://...',` to the item. This works in reading, work, experimenting, writing and research.
+  ```ts
+  { title: 'A stalled product, shipped', href: 'https://www.worthmed.com/', note: '...', skills: '...' },
+  ```
+- **Link a few words inside a sentence:** use `[these words](https://...)`. This works in intro, definition, about, languages, ideas, and the notes.
+  ```ts
+  'Born and raised in [Mumbai](https://en.wikipedia.org/wiki/Mumbai).'
+  ```
 - To remove an item, delete its whole `{ ... },` line(s).
 
 ## If something goes wrong
