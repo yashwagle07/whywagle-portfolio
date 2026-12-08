@@ -42,7 +42,7 @@ export const definition = {
 // ── About (bottom of the page). One line per paragraph. ───
 export const about = [
   'Born and raised in Mumbai. A bona fide Indian at heart, forever with global aspirations. Deeply curious about the world and how it works.',
-  'Mostly I find out by trying things. Experimenting drives me at work and well beyond it: in the kitchen, on the road, in how I spend my days. Try something, pay attention to what happens, keep what works.',
+  'Mostly I find out by trying things. Experimenting drives me at work and well beyond it: in the kitchen, on the road, in how I spend my days. Try something, pay attention to what happens, build on what works.',
   'An avid sportsperson.',
 ];
 export const languages = 'I speak English, Marathi and Hindi. My Portuguese and French are a work in progress.';
@@ -50,8 +50,8 @@ export const languages = 'I speak English, Marathi and Hindi. My Portuguese and 
 // ── Currently ─────────────────────────────────────────────
 // What I'm trying out. Keep it to 2–3 lines.
 export const experimenting = [
-  { title: 'Agent workflows', note: 'designing how AI agents hand work to each other, and mapping them like any other process' },
-  { title: 'Zero to one', note: 'an experiment, with real data, on how many ideas I can take from first thought to finished thing', tag: 'write-up soon' },
+  { title: 'Agentic workflow orchestration', note: 'designing how AI agents hand work to each other, and mapping them like any other process' },
+  { title: 'Zero to one', note: 'an experiment, with real data, on how many ideas I can take from first thought to finished thing' },
 ];
 
 // What I'm reading. Newest first.
