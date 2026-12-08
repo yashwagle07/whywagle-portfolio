@@ -30,6 +30,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <body>
     <slot />
     <script>
+      // Every external link and the CV open in a new tab (email links don't).
+      document.querySelectorAll<HTMLAnchorElement>('a[href]').forEach((a) => {
+        const h = a.getAttribute('href') || '';
+        if (/^https?:/.test(h) || h.endsWith('.pdf')) { a.target = '_blank'; a.rel = 'noopener'; }
+      });
       const el = document.querySelector<HTMLElement>('[data-clock]');
       if (el) {
         const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: el.dataset.clock, hour: '2-digit', minute: '2-digit' });
