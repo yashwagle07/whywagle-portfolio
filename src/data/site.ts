@@ -20,7 +20,6 @@ export const site = {
   role: 'Product and Business Generalist',
   timezone: 'Europe/Lisbon',
   email: 'yashswagle@gmail.com',
-  updated: 'December 2026',
   description: 'Yash Wagle. Ideas, experiments, writing and what I am reading right now. Lisbon.',
   links: [
     { label: 'Email', href: 'mailto:yashswagle@gmail.com' },
@@ -83,7 +82,6 @@ export const writing = [
     date: '2026',
   },
   { title: 'On conciseness', href: 'https://medium.com/@yashswagle/on-conciseness-749ed092f5a4', date: '2023', note: 'strong language' },
-  { title: 'The zero-to-one experiment', date: 'soon', wip: true },
 ];
 
 export const research = [
