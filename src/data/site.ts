@@ -49,8 +49,8 @@ export const languages = 'I speak English, Marathi and Hindi. My Portuguese and 
 // ── Currently ─────────────────────────────────────────────
 // What I'm trying out. Keep it to 2–3 lines.
 export const experimenting = [
-  { title: 'Agentic workflow orchestration', note: 'designing how AI agents hand work to each other, and mapping them like any other process' },
-  { title: 'Zero to one', note: 'an experiment, with real data, on how many ideas I can take from first thought to finished thing' },
+  { title: 'Agentic workflow orchestration', note: 'designing how I can delegate AI agentic swarms to streamline a client onboarding process, efficiently' },
+  { title: 'Zero to one', note: 'an experiment on how many ideas I can take from 0 -> 1 (productivity maxxing)' },
 ];
 
 // What I'm reading. Newest first.
