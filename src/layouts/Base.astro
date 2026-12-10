@@ -9,7 +9,29 @@ import { site } from '../data/site';
 
 interface Props { title?: string; description?: string; }
 const { title, description = site.description } = Astro.props;
-const fullTitle = title ? `${title} · ${site.name}` : site.name;
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.role}`;
+const home = new URL('/', Astro.site).href;
+// Tells Google who this page is about and which profiles are the same person.
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: home,
+  jobTitle: site.role,
+  email: `mailto:${site.email}`,
+  homeLocation: { '@type': 'Place', name: 'Lisbon, Portugal' },
+  birthPlace: { '@type': 'Place', name: 'Mumbai, India' },
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'Católica Lisbon School of Business and Economics' },
+    { '@type': 'CollegeOrUniversity', name: 'Jai Hind College' },
+  ],
+  sameAs: [
+    'https://www.linkedin.com/in/yashswagle',
+    'https://medium.com/@yashswagle',
+    site.scholar,
+    'https://github.com/yashwagle07',
+  ],
+};
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
@@ -26,6 +48,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary" />
+    <meta property="og:site_name" content={site.name} />
+    <meta name="author" content={site.name} />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body>
     <slot />
