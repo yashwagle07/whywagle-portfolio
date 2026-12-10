@@ -20,6 +20,7 @@ export const site = {
   role: 'Product and Business Generalist',
   timezone: 'Europe/Lisbon',
   email: 'yashswagle@gmail.com',
+  scholar: 'https://scholar.google.com/citations?user=LwuwuQUAAAAJ&hl=en',
   description: 'Yash Wagle. Ideas, experiments, writing and what I am reading right now. Lisbon.',
   links: [
     { label: 'Email', href: 'mailto:yashswagle@gmail.com' },
